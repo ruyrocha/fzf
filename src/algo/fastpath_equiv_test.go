@@ -35,12 +35,12 @@ func samePos(a, b *[]int) bool {
 // It toggles the package-global disable* hook, so tests that call it must
 // not run in parallel.
 func compareFastPath(t *testing.T, chars *util.Chars, pattern []rune, cs, norm, fwd, wp bool, disable *bool, slab *util.Slab) {
-	t.Helper()
 	*disable = true
 	rg, pg := FuzzyMatchV2(cs, norm, fwd, chars, pattern, wp, slab)
 	*disable = false
 	rt, pt := FuzzyMatchV2(cs, norm, fwd, chars, pattern, wp, slab)
 	if rg != rt || !samePos(pg, pt) {
+		t.Helper()
 		t.Fatalf("mismatch item=%q pat=%q cs=%v norm=%v fwd=%v wp=%v: general %v %v vs fast %v %v",
 			chars.ToString(), string(pattern), cs, norm, fwd, wp, rg, pg, rt, pt)
 	}
